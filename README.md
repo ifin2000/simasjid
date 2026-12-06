@@ -40,18 +40,12 @@ aplikasi webbased utk pengelolaan masjid / yayasan
 16. Jadwal Sholat 5 waktu di dashboard (setup Kota di no.1 diatas)
 17. Setting Tampilan TV Masjid --> https://github.com/ifin2000/tv-masjid
 
-**DEMO :** (untuk mencoba fitur2nya) :  
-https://softanesia.com/simasjid  
-user : admin  
-pass : 123456  
-(mohon jangan ubah password agar yg lain bisa akses)  
-
 ![dashboard](https://user-images.githubusercontent.com/7757976/219941741-71044684-57b6-47c9-865d-cb15d5f54354.png)
 
 **CARA INSTALASI :**  
 A. OFFLINE / LOCAL COMPUTER (di Windows) :  
 Bila ingin diinstall di komputer/laptop lokal (offline), silahkan download di :   
-https://softanesia.com/simasjid/dl/simasjid-v1.0.zip  
+...
 (didalamnya sudah include Laragon yg sudah terisi Apache, PHP, MySQL dan setupnya)  
 - Ekstrak file zip di folder C:
 - Buka folder C:/laragon, klik 2x simasjid.exe
@@ -85,7 +79,7 @@ C. VPS/CLOUD :
 link sumber untuk modul WhatsApp API (versi Baileys) : https://github.com/adiwajshing/Baileys
 
 **PERLU PERBAIKAN :**
-- enkripsi password masih menggunakan md5, ganti dengan sha  
+- enkripsi password masih menggunakan md5, ganti dengan metode yg lbh baik 
 - menu import data jamaah masjid lewat file excel (karena lebih mudah dan cepat daripada harus 1-1 entry data yg sangat banyak)  
 - validasi password menggunakan javacript / jquery (misal minimal 8 karakter, tidak boleh ada spasi, dsb..)  
 - notifikasi pesan error atau berhasil (lupa belum dibuat :D)  
