@@ -1,16 +1,16 @@
 <?php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-$nama = $_POST['nama'];
-$alamat = $_POST['alamat'];
-$telp = $_POST['telp'];
-$gender = $_POST['gender'];
-$tgllhr = explode('-',$_POST['tgllhr']);
-//$wrgrt = explode('/',$_POST['rt']);
-$wrgrt = $_POST['rt'];
-$tgllahir = $tgllhr[2].'-'. $tgllhr[1].'-'. $tgllhr[0];
-if (($nama=='') OR ($_POST['rt']=='') OR ($telp=='')){ 
+//ini_set('display_errors', 1);
+//ini_set('display_startup_errors', 1);
+//error_reporting(E_ALL);
+$nama = $_POST['nama'] ?? '';
+$alamat = $_POST['alamat'] ?? '';
+$telp = $_POST['telp'] ?? '';
+$gender = $_POST['gender'] ?? '';
+$tgllhr = explode('-',$_POST['tgllhr'] ?? '');
+//$wrgrt = explode('/',($_POST['rt'] ?? ''));
+$wrgrt = $_POST['rt'] ?? '';
+$tgllahir = ($tgllhr[2] ?? '').'-'. ($tgllhr[1] ?? '').'-'. ($tgllhr[0] ?? '');
+if (($nama=='') OR (($_POST['rt'] ?? '')=='') OR ($telp=='')){ 
     ("Location: ../dashboard.php?pages=datajamaah&hasil=pesangagal2");
 } else {
     include ('../incl/koneksi.php');

@@ -2,12 +2,12 @@
 //ini_set('display_errors', 1);
 //ini_set('display_startup_errors', 1);
 //error_reporting(E_ALL);
-$var = $_POST['kode'];
-$tgl = $_POST['tgl'];
-$lokasi = $_POST['lokasi'];
-$pengundang = $_POST['pengundang'];
-$hadir = $_POST['hadir'];
-$konten = $_POST['konten'];
+$var = $_POST['kode'] ?? '';
+$tgl = $_POST['tgl'] ?? '';
+$lokasi = $_POST['lokasi'] ?? '';
+$pengundang = $_POST['pengundang'] ?? '';
+$hadir = $_POST['hadir'] ?? '';
+$konten = $_POST['konten'] ?? '';
 if (empty($tgl) && ($konten=='')){ 
     ("Location: ../dashboard.php?pages=notulen&hasil=pesangagal2");
 } else {

@@ -11,8 +11,10 @@
 	$gaSql['password']   = "$dbPass";
 	$gaSql['db']         = "$dbName";
 	$gaSql['server']     = "localhost";
-	$var = $_GET['var'];
-	$div = $_GET['div'];
+	$var = $_GET['var'] ?? '';
+	$div = $_GET['div'] ?? '';
+	$ekstraWhere = '';
+	$isi = "";
 	if ($var=='khotib'){
 		$sTable = "jumatan"; 		/* DB table to use */	
 		$aColumns = array( 'id', 'tgl', 'khotib', 'bilal' , 'muadzin' );
@@ -62,7 +64,7 @@
 		//$isi = "AND";
 	}
 	elseif ($var=='perawatan'){
-		$namaad = $_GET['nama'];
+		$namaad = $_GET['nama'] ?? '';
 		$sTable = "antrian"; 		/* DB table to use */	
 		$aColumns = array( 'nomtri', 'tgl', 'pasien', 'dokter', 'poli');
 		$sIndexColumn = "nomtri";		/* Indexed column (used for fast and accurate table cardinality) */
@@ -88,10 +90,10 @@
 	 * Paging
 	 */
 	$sLimit = "";
-	if ( isset( $_GET['iDisplayStart'] ) && $_GET['iDisplayLength'] != '-1' )
+	if ( isset( $_GET['iDisplayStart'] ) && ($_GET['iDisplayLength'] ?? '-1') != '-1' )
 	{
-		$sLimit = "LIMIT ".mysqli_real_escape_string( $gaSql['link'],$_GET['iDisplayStart'] ).", ".
-			mysqli_real_escape_string( $gaSql['link'],$_GET['iDisplayLength'] );
+		$sLimit = "LIMIT ".mysqli_real_escape_string( $gaSql['link'],($_GET['iDisplayStart'] ?? '') ).", ".
+			mysqli_real_escape_string( $gaSql['link'],($_GET['iDisplayLength'] ?? '') );
 	}
 	
 	
@@ -102,12 +104,12 @@
 	if ( isset( $_GET['iSortCol_0'] ) )
 	{
 		$sOrder = "ORDER BY  ";
-		for ( $i=0 ; $i<intval( $_GET['iSortingCols'] ) ; $i++ )
+		for ( $i=0 ; $i<intval( $_GET['iSortingCols'] ?? 0 ) ; $i++ )
 		{
-			if ( $_GET[ 'bSortable_'.intval($_GET['iSortCol_'.$i]) ] == "true" )
+			if ( ($_GET[ 'bSortable_'.intval($_GET['iSortCol_'.$i] ?? 0) ] ?? '') == "true" )
 			{
-				$sOrder .= $aColumns[ intval( $_GET['iSortCol_'.$i] ) ]."
-				 	".mysqli_real_escape_string( $gaSql['link'],$_GET['sSortDir_'.$i] ) .", ";
+				$sOrder .= $aColumns[ intval( $_GET['iSortCol_'.$i] ?? 0) ]."
+				 	".mysqli_real_escape_string( $gaSql['link'],$_GET['sSortDir_'.$i] ?? '' ) .", ";
 			}
 		}
 		
@@ -125,12 +127,12 @@
 	 * on very large tables, and MySQL's regex functionality is very limited
 	 */
 	$sWhere = "";
-	if ( isset($_GET['sSearch']) && $_GET['sSearch'] != "" )
+	if ( isset($_GET['sSearch']) && ($_GET['sSearch'] ?? '') != "" )
 	{
 		$sWhere = $isi." (";
 		for ( $i=0 ; $i<count($aColumns) ; $i++ )
 		{
-			$sWhere .= $aColumns[$i]." LIKE '%".mysqli_real_escape_string( $gaSql['link'],$_GET['sSearch'] )."%' OR ";
+			$sWhere .= $aColumns[$i]." LIKE '%".mysqli_real_escape_string( $gaSql['link'],($_GET['sSearch'] ?? '') )."%' OR ";
 		}
 		$sWhere = substr_replace( $sWhere, "", -3 );
 		$sWhere .= ')';
@@ -139,7 +141,7 @@
 	/* Individual column filtering */
 	for ( $i=0 ; $i<count($aColumns) ; $i++ )
 	{
-		if ( isset($_GET['bSearchable_'.$i]) && $_GET['bSearchable_'.$i] == "true" && $_GET['sSearch_'.$i] != '' )
+		if ( isset($_GET['bSearchable_'.$i]) && $_GET['bSearchable_'.$i] == "true" && ($_GET['sSearch_'.$i] ?? '') != '' )
 		{
 			if ( $sWhere == "" )
 			{
@@ -164,14 +166,14 @@
 	$sWhere
 	$sOrder
 	$sLimit";
- 	$rResult = mysqli_query( $gaSql['link'],$sQuery ) or die(mysql_error());
+ 	$rResult = mysqli_query( $gaSql['link'],$sQuery ) or die(mysqli_error($gaSql['link']));
 	
  	/* Data set length after filtering */
  	$sQuery = "
 		 SELECT FOUND_ROWS()
  	";
- 	$rResultFilterTotal = mysqli_query( $gaSql['link'],$sQuery ) or die(mysql_error());
- 	$aResultFilterTotal = mysqli_fetch_array($rResultFilterTotal);
+ 	$rResultFilterTotal = mysqli_query( $gaSql['link'],$sQuery ) or die(mysqli_error($gaSql['link']));
+ 	$aResultFilterTotal = db_fetch_array($rResultFilterTotal);
  	$iFilteredTotal = $aResultFilterTotal[0];
 	
  	/* Total data set length */
@@ -179,28 +181,28 @@
 		 SELECT COUNT(".$sIndexColumn.")
 		 FROM   $sTable
  	";
- 	$rResultTotal = mysqli_query( $gaSql['link'],$sQuery ) or die(mysql_error());
- 	$aResultTotal = mysqli_fetch_array($rResultTotal);
+ 	$rResultTotal = mysqli_query( $gaSql['link'],$sQuery ) or die(mysqli_error($gaSql['link']));
+ 	$aResultTotal = db_fetch_array($rResultTotal);
  	$iTotal = $aResultTotal[0];
 	
 	/*
 	 * Output
 	 */
 	$output = array(
-		"sEcho" => intval($_GET['sEcho']),
+		"sEcho" => intval($_GET['sEcho'] ?? 0),
 		"iTotalRecords" => $iTotal,
 		"iTotalDisplayRecords" => $iFilteredTotal,
 		"aaData" => array()
 	);
 	
 	$output = array(
-		"sEcho" => intval($_GET['sEcho']),
+		"sEcho" => intval($_GET['sEcho'] ?? 0),
 		"iTotalRecords" => $iTotal,
 		"iTotalDisplayRecords" => $iFilteredTotal,
 		"aaData" => array()
 	);
 	
-	while ( $aRow = mysqli_fetch_array( $rResult ) )
+	while ( $aRow = db_fetch_array( $rResult ) )
 	{
 		$row = array();
 		for ( $i=0 ; $i<count($aColumns) ; $i++ )

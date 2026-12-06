@@ -24,9 +24,9 @@ body {
     //ini_set('display_errors', 1);
     //ini_set('display_startup_errors', 1);
     //error_reporting(E_ALL);
-    $var1 = $_GET['var1'];
-    $var2 = $_GET['var2'];
-    $var3 = $_GET['var3'];
+    $var1 = $_GET['var1'] ?? '';
+    $var2 = $_GET['var2'] ?? '';
+    $var3 = $_GET['var3'] ?? '';
     list ($dd,$mm,$yy) = explode('-',$var1);
     $tg1 = $yy.'-'.$mm.'-'.$dd;
     list ($dx,$mx,$yx) = explode('-',$var2);
@@ -60,7 +60,7 @@ body {
               $recordSet = mysqli_query($db_link, $query);
             
               $total = 0;
-              while($datarst = mysqli_fetch_array($recordSet)){
+              while($datarst = db_fetch_array($recordSet)){
                 $isitind="";
                 list($thx,$blx,$tgx)=explode("-",$datarst["tgl"]);
                 $hari = $tgx."-".$blx."-".$thx;
@@ -76,6 +76,7 @@ body {
               echo "<tr><td class='isi2' colspan=4><b>TOTAL (Rp) :</b></td>";
               echo "<td class='isi3'><b>".number_format($total,0,',','.')."</b></td>";
               echo "<p class='small'>";
+              $jumlah = 0; $n = 0; // variabel pagination lama (tidak dipakai, diinisialisasi agar bebas warning PHP 8)
               $hal = ($jumlah/100);
               if ($hal>1) {
                 for ($j=1; $j<=$hal+1; $j++) {

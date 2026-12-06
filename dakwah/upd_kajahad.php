@@ -2,9 +2,9 @@
 //ini_set('display_errors', 1);
 //ini_set('display_startup_errors', 1);
 //error_reporting(E_ALL);
-$pekan = $_POST['pekan'];
-$ustadz = $_POST['ustadz'];
-$tema = $_POST['tema'];
+$pekan = $_POST['pekan'] ?? '';
+$ustadz = $_POST['ustadz'] ?? '';
+$tema = $_POST['tema'] ?? '';
 if ($ustadz==''){ 
     ("Location: ../dashboard.php?pages=kajianahad&hasil=pesangagal2");
 } else {

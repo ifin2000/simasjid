@@ -1,9 +1,9 @@
 <?php
-   $kode=$_GET['pekan'];
+   $kode= $_GET['pekan'] ?? '';
    include ('../incl/koneksi.php');
    $query = "select pekan,ustadz,tema from kajian where pekan='$kode'";
    $result = mysqli_query($db_link,$query);
-   $data = mysqli_fetch_array($result);
+   $data = db_fetch_array($result);
 ?>
 
         <div class="page-content-wrap form-horizontal">

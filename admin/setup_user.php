@@ -1,9 +1,9 @@
 <?php
-$kode = $_GET['kode'];
+$kode = $_GET['kode'] ?? '';
 include ('../incl/koneksi.php');
 $query = "select user,password,akses,tingkatan from users where id='$kode'";
 $result = mysqli_query($db_link,$query);
-$data = mysqli_fetch_array($result);
+$data = db_fetch_array($result);
 $akses = explode(",",$data["akses"]);
 ?>
 

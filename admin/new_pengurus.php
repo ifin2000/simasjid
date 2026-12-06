@@ -2,15 +2,15 @@
 //ini_set('display_errors', 1);
 //ini_set('display_startup_errors', 1);
 //error_reporting(E_ALL);
-$nama = $_POST['nama'];
-$alamat = $_POST['alamat'];
-$telp = $_POST['telp'];
-$jabatan = $_POST['jabatan'];
-$ketjabatan = $_POST['ketjabatan'];
-$periode = $_POST['periode'];
-$aktif = $_POST['aktif'];
-$user = $_POST['user'];
-$passw = $_POST['passw'];
+$nama = $_POST['nama'] ?? '';
+$alamat = $_POST['alamat'] ?? '';
+$telp = $_POST['telp'] ?? '';
+$jabatan = $_POST['jabatan'] ?? '';
+$ketjabatan = $_POST['ketjabatan'] ?? '';
+$periode = $_POST['periode'] ?? '';
+$aktif = $_POST['aktif'] ?? '';
+$user = $_POST['user'] ?? '';
+$passw = $_POST['passw'] ?? '';
 $kojab = kojab($jabatan);
 if (($nama=='') OR ($jabatan=='') OR ($user=='') OR ($passw=='')){ 
     ("Location: ../dashboard.php?pages=datapengurus&hasil=pesangagal2");
@@ -18,10 +18,10 @@ if (($nama=='') OR ($jabatan=='') OR ($user=='') OR ($passw=='')){
     include ('../incl/koneksi.php');
     $resukt = mysqli_query($db_link,"insert into pengurus values('0','$nama','$alamat','$telp','$jabatan','$ketjabatan','$kojab','$periode','$aktif')");
     $resuxt = mysqli_query($db_link,"select hak_akses from setup_akses where jabatan='$jabatan'");
-    $data = mysqli_fetch_array($resuxt);
+    $data = db_fetch_array($resuxt);
     $hakakses = $data['hak_akses'];
     $resuzt = mysqli_query($db_link,"select id from pengurus where nama='$nama'");
-    $dato = mysqli_fetch_array($resuzt);
+    $dato = db_fetch_array($resuzt);
     $ide = $dato['id'];
     $result = mysqli_query($db_link,"insert into users values('$ide','$user',md5('$passw'),'$hakakses','','')");
     if ($resukt) {

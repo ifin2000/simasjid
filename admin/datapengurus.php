@@ -31,7 +31,7 @@
                             include ('../incl/koneksi.php');
                             $query = "select id,nama,telp,jabatan,ket_jabatan,periode from pengurus where aktif=1";
                             $result = mysqli_query($db_link,$query);
-                            while($data = mysqli_fetch_array($result)){
+                            while($data = db_fetch_array($result)){
                         ?>
                             <tr class='info'>
 		                    	<td><?php echo $data['nama']; ?></td>

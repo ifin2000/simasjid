@@ -1,10 +1,10 @@
 <?php
 session_start();
-$login = $_SESSION['nama'];
+$login = $_SESSION['nama'] ?? '';
 if (isset($_SESSION["sesi"])){
     include ('incl/koneksi.php');
     $recordSet = mysqli_query($db_link,"select b.nama,b.jabatan,a.tingkatan,a.akses,a.photo from users a,pengurus b where a.id=b.id and a.user='$login'");
-    $data = mysqli_fetch_array($recordSet);
+    $data = db_fetch_array($recordSet);
     $div = $data["tingkatan"];
     $akses = explode(",",$data["akses"]);
     // lokasi photo
@@ -128,7 +128,7 @@ if (isset($_SESSION["sesi"])){
                 <!-- END X-NAVIGATION VERTICAL -->                     
                     <?php
 						$tampil= mysqli_query($db_link,"select nama,alamat,kota,telp from organisasi");
-                        $data = mysqli_fetch_array($tampil);        
+                        $data = db_fetch_array($tampil);        
                     ?>
                 <!-- START BREADCRUMB -->
                 <ul class="breadcrumb">
@@ -158,7 +158,7 @@ if (isset($_SESSION["sesi"])){
         <div class="message-box message-box-warning animated fadeIn" data-sound="alert" id="mb-signout">
             <div class="mb-container">
                 <div class="mb-middle">
-                    <div class="mb-title"><span class="fa fa-user"> <?php echo $recordSet_data['nama'];?></span> Log
+                    <div class="mb-title"><span class="fa fa-user"> <?php echo $data['nama'] ?? '';?></span> Log
                         <strong>Out</strong> ?
                     </div>
                     <div class="mb-content">

@@ -2,10 +2,10 @@
     //ini_set('display_errors', 1);
     //ini_set('display_startup_errors', 1);
     //error_reporting(E_ALL);
-    $var = $_GET['kode'];
+    $var = $_GET['kode'] ?? '';
     include ('../incl/koneksi.php');
     $result = mysqli_query($db_link,"select keterangan,jenis_surat,no_surat,isi_surat from persuratan where id='$var'");
-    $data = mysqli_fetch_array($result);
+    $data = db_fetch_array($result);
 ?>
 <div class="page-content-wrap form-horizontal">
         <div class="panel panel-info">

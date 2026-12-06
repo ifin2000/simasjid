@@ -2,15 +2,15 @@
 //ini_set('display_errors', 1);
 //ini_set('display_startup_errors', 1);
 //error_reporting(E_ALL);
-$kode = $_POST['kode'];
-$nama = $_POST['nama'];
-$alamat = $_POST['alamat'];
-$telp = $_POST['telp'];
-$tgllhr = $_POST['tgllhr'];
-$gender = $_POST['gender'];
-//$wrgrt = explode('/',$_POST['rt']);
-$wrgrt = $_POST['rt'];
-if (($nama=='') OR ($_POST['rt']=='') OR ($telp=='')){ 
+$kode = $_POST['kode'] ?? '';
+$nama = $_POST['nama'] ?? '';
+$alamat = $_POST['alamat'] ?? '';
+$telp = $_POST['telp'] ?? '';
+$tgllhr = $_POST['tgllhr'] ?? '';
+$gender = $_POST['gender'] ?? '';
+//$wrgrt = explode('/',($_POST['rt'] ?? ''));
+$wrgrt = $_POST['rt'] ?? '';
+if (($nama=='') OR (($_POST['rt'] ?? '')=='') OR ($telp=='')){ 
     ("Location: ../dashboard.php?pages=datajamaah&hasil=pesangagal2");
 } else {
     include ('../incl/koneksi.php');

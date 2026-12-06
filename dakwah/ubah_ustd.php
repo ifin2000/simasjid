@@ -1,9 +1,9 @@
 <?php
-   $kode=$_GET['kode'];
+   $kode= $_GET['kode'] ?? '';
    include ('../incl/koneksi.php');
    $query = "select nama,alamat,telp,photo from data_aktivis where id='$kode'";
    $result = mysqli_query($db_link,$query);
-   $data = mysqli_fetch_array($result);
+   $data = db_fetch_array($result);
    if ($data['photo']!=''){ $isi = " note : sudah diupload file photonya --> ".$data['photo']; } else { $isi = "[ ukuran photo 245px x 245px ]"; }
 ?>
 

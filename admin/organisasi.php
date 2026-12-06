@@ -1,9 +1,9 @@
 <?php
-   $kode=$_GET['kode'];
+   $kode= $_GET['kode'] ?? '';
    include ('../incl/koneksi.php');
    $query = "select id,kode,nama,alamat,kota,telp,bank,norek,anrek from organisasi";
    $result = mysqli_query($db_link,$query);
-   $data = mysqli_fetch_array($result);
+   $data = db_fetch_array($result);
 ?>
     <div class="page-content-wrap form-horizontal">
     <form action="admin/upd_org.php" method="post" name="trans">

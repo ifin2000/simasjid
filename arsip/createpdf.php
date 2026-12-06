@@ -6,14 +6,15 @@ require_once '../incl/dompdf/autoload.inc.php';
 use Dompdf\Dompdf;
 
 $dompdf = new Dompdf();
-define("DOMPDF_FONT_HEIGHT_RATIO", 0.75);
+$dompdf->set_option('fontHeightRatio', 0.75);
 
-$var = $_GET['kode'];
+$var = $_GET['kode'] ?? '';
 include ('../incl/koneksi.php');
 $result = mysqli_query($db_link,"select isi_surat from persuratan where id='$var'");
-$data = mysqli_fetch_array($result);
+$data = db_fetch_array($result);
 
-$dompdf->loadHtml($data['isi_surat']);
+$isi_surat = $data['isi_surat'] ?? '';
+$dompdf->loadHtml($isi_surat);
 
 $dompdf->setPaper('letter', 'portrait');
 

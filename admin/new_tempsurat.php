@@ -2,9 +2,9 @@
 //ini_set('display_errors', 1);
 //ini_set('display_startup_errors', 1);
 //error_reporting(E_ALL);
-$judul = $_POST['judul'];
-$jenis = $_POST['jenis'];
-$konten = $_POST['konten'];
+$judul = $_POST['judul'] ?? '';
+$jenis = $_POST['jenis'] ?? '';
+$konten = $_POST['konten'] ?? '';
 $owner = "Sekretaris";
 //echo "insert into template_surat values('0','$judul','$jenis','$konten','$owner')";
 if (($judul=='') OR ($jenis=='') OR ($konten=='')){ 

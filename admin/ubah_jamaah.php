@@ -1,9 +1,9 @@
 <?php
-   $kode=$_GET['kode'];
+   $kode= $_GET['kode'] ?? '';
    include ('../incl/koneksi.php');
    $query = "select id,nama_lengkap,alamat,nohp,tgl_lahir,gender,rt,rw from warga_muslim where id='$kode'";
    $result = mysqli_query($db_link,$query);
-   $data = mysqli_fetch_array($result);
+   $data = db_fetch_array($result);
    //$rtrw = $data['rt']."/".$data['rw'];
 ?>
 

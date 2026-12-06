@@ -87,7 +87,7 @@
                     <option value="">[ pilih salah satu ]</option>
                     <?php
                         $resolt = mysqli_query($db_link,"select rt from warga_muslim group by rt order by rt");
-                        while ($dato = mysqli_fetch_array($resolt)){
+                        while ($dato = db_fetch_array($resolt)){
                           echo "<option value='".$dato['rt']."'>".$dato['rt']."</option>";
                         }    
                     ?>

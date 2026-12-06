@@ -2,13 +2,13 @@
 $thn = date('Y');
 //$bln = getRomawi(date('m'));
 $bln = date('m');
-$var = $_POST['jenis'];
+$var = $_POST['jenis'] ?? '';
 include ('../incl/koneksi.php');
 $result = mysqli_query($db_link,"select kode from kode_surat where jenis like '%$var'");
-$data = mysqli_fetch_array($result);
+$data = db_fetch_array($result);
 $kosur = $data["kode"];
 $resolt = mysqli_query($db_link,"select max(substring(no_surat,4,3)) as last from persuratan where substring(no_surat,1,2)='$kosur' and year(tgl_buat)='$thn' and month(tgl_buat)='$bln'");
-$dato = mysqli_fetch_array($resolt);
+$dato = db_fetch_array($resolt);
 echo str_pad($kosur,2,"0",STR_PAD_LEFT).".".str_pad($dato["last"]+1,3,"0",STR_PAD_LEFT);
 // ubah ke romawi format
 function getRomawi($bln){

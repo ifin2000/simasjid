@@ -1,13 +1,13 @@
 <?php 
-$login = $_GET['login'];
+$login = $_GET['login'] ?? '';
 $recordset = mysqli_query($db_link,"select a.password,b.nama,b.jabatan,a.tingkatan,a.photo from users a,pengurus b where a.id=b.id and a.user='$login'");
-$data = mysqli_fetch_array($recordset);
+$data = db_fetch_array($recordset);
 //$foto = $data['photo']; 
 $folder_photo = "../yayasan/incl/assets/images/users/";
 if ($data["photo"]==""){
     $photo = $folder_photo."logo.png"; }   
 else { $photo = $folder_photo.$data["photo"]; }
-$hasil2 = $_GET['hasil2'];
+$hasil2 = $_GET['hasil2'] ?? '';
 if  ($hasil2=="pesaneror"){
 	echo "<div class=\"alert alert-danger\" role=\"alert\">
             <button type=\"button\" class=\"close\" data-dismiss=\"alert\"><span aria-hidden=\"true\">&times;</span><span class=\"sr-only\">Close</span></button>

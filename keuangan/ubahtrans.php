@@ -11,10 +11,10 @@
               </div>
         </div>
         <?php
-            $var = $_GET['kode'];
+            $var = $_GET['kode'] ?? '';
             include ('../incl/koneksi.php');
             $result = mysqli_query($db_link,"select kode,tgl,nama,uraian,jenis,nilai,bukti from dat_trans where kode='$var'");
-            $data = mysqli_fetch_array($result);
+            $data = db_fetch_array($result);
             //$nobuk = $saat.str_pad($data["last"]+1,3,"0",STR_PAD_LEFT);
         ?>
     <div class="panel-body">                     
@@ -38,7 +38,7 @@
                     <?php
                         $terisi = $data['jenis']." # ".$data['nama'];
                         $resolt = mysqli_query($db_link,"select nama,jenis from jns_transaksi order by jenis");
-                        while ($dato = mysqli_fetch_array($resolt)){
+                        while ($dato = db_fetch_array($resolt)){
                             $isival = $dato['jenis']." # ".$dato['nama'];
                             $isipil = $dato['jenis']." - ".$dato['nama'];
                             echo "<option value=".pilih($terisi,$isival).">".$isipil."</option>";

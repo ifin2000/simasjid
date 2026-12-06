@@ -1,8 +1,12 @@
 <?php
     include ('../incl/koneksi.php');
+    // inisialisasi agar bebas warning bila tabel belum berisi data (PHP 8)
+    $pekan1=''; $pekan2=''; $pekan3=''; $pekan4=''; $pekan5='';
+    $ustadz1=''; $ustadz2=''; $ustadz3=''; $ustadz4=''; $ustadz5='';
+    $tema1=''; $tema2=''; $tema3=''; $tema4=''; $tema5='';
     $query = "select pekan,ustadz,tema from kajian";
     $result = mysqli_query($db_link,$query);
-    while($data = mysqli_fetch_array($result)){
+    while($data = db_fetch_array($result)){
        if ($data['pekan']=='1') { $pekan1 = '#1'; $ustadz1 = $data['ustadz']; $tema1 = $data['tema']; }
        elseif ($data['pekan']=='2') { $pekan2 = '#2'; $ustadz2 = $data['ustadz']; $tema2 = $data['tema']; }
        elseif ($data['pekan']=='3') { $pekan3 = '#3'; $ustadz3 = $data['ustadz']; $tema3 = $data['tema']; }
@@ -61,6 +65,7 @@
                                     <a href="?pages=ubahkajahad&pekan=3"><button class="btn btn-default btn-rounded btn-condensed btn-sm"><span class="fa fa-pencil"></span></button></a>
                                 </td>
                             </tr>
+                            <tr id="trow_4">
                                 <td class="text-center"><?php echo $pekan4; ?></td>
                                 <td><strong><?php echo "Ust. ".$ustadz4; ?></strong></td>
                                 <td><?php echo $tema4; ?></td>
@@ -69,6 +74,7 @@
                                     <a href="?pages=ubahkajahad&pekan=4"><button class="btn btn-default btn-rounded btn-condensed btn-sm"><span class="fa fa-pencil"></span></button></a>
                                 </td>
                             </tr>
+                            <tr id="trow_5">
                                 <td class="text-center"><?php echo $pekan5; ?></td>
                                 <td><strong><?php echo "Ust. ".$ustadz5; ?></strong></td>
                                 <td><?php echo $tema5; ?></td>
@@ -76,6 +82,7 @@
                                 <td>
                                     <a href="?pages=ubahkajahad&pekan=5"><button class="btn btn-default btn-rounded btn-condensed btn-sm"><span class="fa fa-pencil"></span></button></a>
                                 </td>
+                            </tr>
                         </tbody>
                         <tfoot>
                         	<tr class="success">

@@ -1,8 +1,13 @@
 <?php
     include ('../incl/koneksi.php');
+    // inisialisasi agar bebas warning bila tabel belum berisi data (PHP 8)
+    $hari1=''; $hari2=''; $hari3=''; $hari4=''; $hari5=''; $hari6=''; $hari7='';
+    $imam11=''; $imam12=''; $imam21=''; $imam22=''; $imam31=''; $imam32='';
+    $imam41=''; $imam42=''; $imam51=''; $imam52=''; $imam61=''; $imam62='';
+    $imam71=''; $imam72='';
     $query = "select hari,imam,cadangan from imam_rowatib";
     $result = mysqli_query($db_link,$query);
-    while($data = mysqli_fetch_array($result)){
+    while($data = db_fetch_array($result)){
        if ($data['hari']=='Senin') { $hari1 = 'Senin'; $imam11 = $data['imam']; $imam12 = $data['cadangan']; }
        elseif ($data['hari']=='Selasa') { $hari2 = 'Selasa'; $imam21 = $data['imam']; $imam22 = $data['cadangan']; }
        elseif ($data['hari']=='Rabu') { $hari3 = 'Rabu'; $imam31 = $data['imam']; $imam32 = $data['cadangan']; }
@@ -59,6 +64,7 @@
                                     <a href="?pages=ubahjdwimam&hari=Rabu"><button class="btn btn-default btn-rounded btn-condensed btn-sm"><span class="fa fa-pencil"></span></button></a>
                                 </td>
                             </tr>
+                            <tr id="trow_4">
                                 <td class="text-center"><?php echo $hari4; ?></td>
                                 <td><strong><?php echo $imam41; ?></strong></td>
                                 <td><?php echo $imam42; ?></td>
@@ -66,6 +72,7 @@
                                     <a href="?pages=ubahjdwimam&hari=Kamis"><button class="btn btn-default btn-rounded btn-condensed btn-sm"><span class="fa fa-pencil"></span></button></a>
                                 </td>
                             </tr>
+                            <tr id="trow_5">
                                 <td class="text-center"><?php echo $hari5; ?></td>
                                 <td><strong><?php echo $imam51; ?></strong></td>
                                 <td><?php echo $imam52; ?></td>
@@ -73,6 +80,7 @@
                                     <a href="?pages=ubahjdwimam&hari=Jumat"><button class="btn btn-default btn-rounded btn-condensed btn-sm"><span class="fa fa-pencil"></span></button></a>
                                 </td>
                             </tr>
+                            <tr id="trow_6">
                                 <td class="text-center"><?php echo $hari6; ?></td>
                                 <td><strong><?php echo $imam61; ?></strong></td>
                                 <td><?php echo $imam62; ?></td>
@@ -80,6 +88,7 @@
                                     <a href="?pages=ubahjdwimam&hari=Sabtu"><button class="btn btn-default btn-rounded btn-condensed btn-sm"><span class="fa fa-pencil"></span></button></a>
                                 </td>
                             </tr>
+                            <tr id="trow_7">
                                 <td class="text-center"><?php echo $hari7; ?></td>
                                 <td><strong><?php echo $imam71; ?></strong></td>
                                 <td><?php echo $imam72; ?></td>

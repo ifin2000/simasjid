@@ -14,7 +14,7 @@
             $saat = date('ym');
             include ('../incl/koneksi.php');
             $result = mysqli_query($db_link,"select max(substr(kode,5)) as last from dat_trans where kode like '$saat%'");
-            $data = mysqli_fetch_array($result);
+            $data = db_fetch_array($result);
             $nobuk = $saat.str_pad($data["last"]+1,3,"0",STR_PAD_LEFT);
         ?>
         <div class="panel-body">                     
@@ -37,7 +37,7 @@
                     <option value="">[ pilih salah satu ]</option>
                     <?php
                         $resolt = mysqli_query($db_link,"select nama,jenis from jns_transaksi order by jenis");
-                        while ($dato = mysqli_fetch_array($resolt)){
+                        while ($dato = db_fetch_array($resolt)){
                           echo "<option value='".$dato['jenis']." # ".$dato['nama']."'>".$dato['jenis']." - ".$dato['nama']."</option>";
                         }    
                     ?>

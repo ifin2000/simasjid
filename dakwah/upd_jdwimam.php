@@ -2,9 +2,9 @@
 //ini_set('display_errors', 1);
 //ini_set('display_startup_errors', 1);
 //error_reporting(E_ALL);
-$hari = $_POST['hari'];
-$imam1 = $_POST['imam1'];
-$imam2 = $_POST['imam2'];
+$hari = $_POST['hari'] ?? '';
+$imam1 = $_POST['imam1'] ?? '';
+$imam2 = $_POST['imam2'] ?? '';
 if ($imam1==''){ 
     ("Location: ../dashboard.php?pages=jdwimam&hasil=pesangagal2");
 } else {

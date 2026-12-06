@@ -1,9 +1,9 @@
 <?php
-   $kode=$_GET['kode'];
+   $kode= $_GET['kode'] ?? '';
    include ('../incl/koneksi.php');
    $query = "select id,nama_dokumen,keterangan,hak_akses,waktu_upload,lokasi_file from dokumen where id='$kode'";
    $result = mysqli_query($db_link,$query);
-   $data = mysqli_fetch_array($result);
+   $data = db_fetch_array($result);
    if ($data['lokasi_file']!=''){ $isi = " note : sudah diupload file dokumennya --> ".$data['lokasi_file']; } else { $isi = "[ ukuran file maks. 10 MB, jenis file harus : jpg, jpeg, png, zip, pdf, doc, docx, ppt, pptx, odt, xls, xlsx ]"; }
    $hakakses = explode('#',$data["hak_akses"]);
 ?>
@@ -64,7 +64,7 @@
           <div class="form-group">
             <label class="control-label col-md-3"></label>
             <div class="col-md-9">
-                <input type="hidden" value="<?php echo $_GET['user']; ?>" name="uploader">
+                <input type="hidden" value="<?php echo ($_GET['user'] ?? ''); ?>" name="uploader">
                 <input type="hidden" value="<?php echo $data['id']; ?>" name="kode">
                 <input type="submit" class="btn btn-success" value="Update Data" name="simpan" id="simpan">
             </div>

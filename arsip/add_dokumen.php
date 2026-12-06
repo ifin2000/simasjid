@@ -56,7 +56,7 @@
           <div class="form-group">
             <label class="control-label col-md-3"></label>
             <div class="col-md-9">
-                <input type="hidden" value="<?php echo $_GET['user']; ?>" name="uploader">
+                <input type="hidden" value="<?php echo ($_GET['user'] ?? ''); ?>" name="uploader">
                 <input type="submit" class="btn btn-success" value="Tambahkan" name="simpan" id="simpan">
             </div>
           </div>

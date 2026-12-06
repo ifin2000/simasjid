@@ -1,11 +1,11 @@
 <?php
 session_start();
-$login = $_SESSION['nama'];
+$login = $_SESSION['nama'] ?? '';
 // akses database
 include ('incl/koneksi.php');
 $queri    = "select id from organisasi";
 $miner = mysqli_query($db_link,$queri);
-$raws  = mysqli_fetch_array($miner);
+$raws  = db_fetch_array($miner);
 // GET FROM API
 date_default_timezone_set('Asia/Jakarta');
 $thn = date('Y');
@@ -17,13 +17,14 @@ curl_setopt($ch, CURLOPT_HTTPGET, true);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 $response_json = curl_exec($ch);
 curl_close($ch);
-$response = json_decode($response_json, true);
-$shubuh = $response['data']['jadwal']['subuh'];
-$terbit = $response['data']['jadwal']['terbit'];
-$dhuhur = $response['data']['jadwal']['dzuhur'];
-$ashar = $response['data']['jadwal']['ashar'];
-$maghrib = $response['data']['jadwal']['maghrib'];
-$isya = $response['data']['jadwal']['isya'];
+$response = json_decode((string) $response_json, true);
+$jadwal = (is_array($response) && isset($response['data']['jadwal']) && is_array($response['data']['jadwal'])) ? $response['data']['jadwal'] : array();
+$shubuh = $jadwal['subuh'] ?? '';
+$terbit = $jadwal['terbit'] ?? '';
+$dhuhur = $jadwal['dzuhur'] ?? '';
+$ashar = $jadwal['ashar'] ?? '';
+$maghrib = $jadwal['maghrib'] ?? '';
+$isya = $jadwal['isya'] ?? '';
 // ambil database
 $now = date("Y-m-d");
 $ago = date('Y-m-d',strtotime('-31 days',strtotime($now))) . PHP_EOL;
@@ -31,7 +32,7 @@ $ago = date('Y-m-d',strtotime('-31 days',strtotime($now))) . PHP_EOL;
 $quercit    = "select a.nama,sum(b.nilai) as total from jns_transaksi a, dat_trans b where (b.tgl BETWEEN '$ago' AND '$now') and a.jenis='Pemasukan' and a.nama=b.nama group by b.nama";
 $myquercit = mysqli_query($db_link,$quercit);
 $rowscit = array();
-while ($rowcit  = mysqli_fetch_assoc($myquercit)) {
+while ($rowcit  = db_fetch_assoc($myquercit)) {
     $rowscit[] = $rowcit;
 }
 $bimcit = json_encode($rowscit,JSON_NUMERIC_CHECK);
@@ -39,14 +40,14 @@ $bimcit = json_encode($rowscit,JSON_NUMERIC_CHECK);
 $querpot    = "select a.nama,sum(b.nilai) as total from jns_transaksi a, dat_trans b where (b.tgl BETWEEN '$ago' AND '$now') and a.jenis='Pengeluaran' and a.nama=b.nama group by b.nama";
 $myquerpot = mysqli_query($db_link,$querpot);
 $rowspot = array();
-while ($rowpot  = mysqli_fetch_assoc($myquerpot)) {
+while ($rowpot  = db_fetch_assoc($myquerpot)) {
     $rowspot[] = $rowpot;
 }
 $bimpot = json_encode($rowspot,JSON_NUMERIC_CHECK);
 // PENGAMBILAN DATA UTK GRAFIK PEMASUKAN/PENGELUARAN
 $rows = array();
 $kueri = mysqli_query($db_link,"select tgl,sum(if(jenis='Pemasukan',nilai,0)) as masuk,sum(if(jenis='Pengeluaran',nilai,0)) as keluar from dat_trans where (tgl BETWEEN '$ago' AND '$now') group by tgl");
-while($row = mysqli_fetch_assoc($kueri)){
+while($row = db_fetch_assoc($kueri)){
     $rows[] = $row;
 }
 $datgraf=json_encode($rows);

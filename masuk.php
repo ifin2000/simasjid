@@ -1,15 +1,15 @@
 <?php
 date_default_timezone_set('asia/jakarta');
 // akses ke login database
-$login = $_POST['login'];
-$password = $_POST['password'];
+$login = $_POST['login'] ?? '';
+$password = $_POST['password'] ?? '';
 include ('incl/koneksi.php');
 $login = mysqli_real_escape_string($db_link,$login);
 $password = mysqli_real_escape_string($db_link,$password);
 $password = md5($password);
 $recordSet ="select count(*) as ada from users where user='$login' and password='$password'";
 $data =  mysqli_query($db_link,$recordSet);
-$datarst = mysqli_fetch_array($data);
+$datarst = db_fetch_array($data);
 //$recordSer = "select user,akses from users where notes='masuk'";
 //$datarsr = mysqli_query($db_link,$recordSer);
 if ($datarst["ada"]!=0){
@@ -33,7 +33,7 @@ else {
 function aktif($login)
 {
   $kini = date('Y-m-d H:i:s');
-  $asal = $_SERVER["REMOTE_ADDR"];
+  $asal = $_SERVER["REMOTE_ADDR"] ?? '';
   session_start();
   $_SESSION["sesi"] = session_id();
   $_SESSION['nama'] = $login;

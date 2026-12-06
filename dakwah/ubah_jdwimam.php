@@ -1,9 +1,9 @@
 <?php
-   $kode=$_GET['hari'];
+   $kode= $_GET['hari'] ?? '';
    include ('../incl/koneksi.php');
    $query = "select hari,imam,cadangan from imam_rowatib where hari='$kode'";
    $result = mysqli_query($db_link,$query);
-   $data = mysqli_fetch_array($result);
+   $data = db_fetch_array($result);
 ?>
 
         <div class="page-content-wrap form-horizontal">

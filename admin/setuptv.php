@@ -1,9 +1,9 @@
 <?php
-   $kode=$_GET['kode'];
+   $kode= $_GET['kode'] ?? '';
    include ('../incl/koneksi.php');
    $query = "select jeda_page,jeda_iqomat,bg_image_cover,enable_page_imam,enable_page_donasi,enable_page_phbi,enable_page_hadits1,enable_page_jumatan,enable_page_hadits2,enable_page_kajian,enable_page_ramadhan,awal_ramadhan from setup_tv";
    $result = mysqli_query($db_link,$query);
-   $data = mysqli_fetch_array($result);
+   $data = db_fetch_array($result);
    if ($data['bg_image_cover']!=''){ $isi = " note : sudah diupload file photonya --> ".$data['bg_image_cover']; } else { $isi = "[ ukuran photo sesuaikan dgn resolusi monitor TV Android yg dipakai ]"; }
    $rmd = explode(" ",$data['awal_ramadhan']);
 ?>

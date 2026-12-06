@@ -2,10 +2,10 @@
 //ini_set('display_errors', 1);
 //ini_set('display_startup_errors', 1);
 //error_reporting(E_ALL);
-$var = $_POST['kode'];
+$var = $_POST['kode'] ?? '';
 $tgl = date('Y-m-d H:i:s');
-$notes = $_POST['keterangan'];
-$konten = $_POST['konten'];
+$notes = $_POST['keterangan'] ?? '';
+$konten = $_POST['konten'] ?? '';
 if (($notes=='') || ($konten=='')){ 
     ("Location: ../dashboard.php?pages=datasurat&hasil=pesangagal2");
 } else {

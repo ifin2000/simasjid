@@ -1,6 +1,7 @@
 <?php
 include('incl/koneksi.php');
-$mod = $_GET['pages'];
+$mod = $_GET['pages'] ?? '';
+$cbg = $cbg ?? ''; // dipakai di beberapa view (hindari warning PHP 8)
 
 if ($mod=='organisasi'){
 	include "admin/organisasi.php";

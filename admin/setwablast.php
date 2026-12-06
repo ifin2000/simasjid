@@ -1,9 +1,9 @@
 <?php
-   $kode=$_GET['kode'];
+   $kode= $_GET['kode'] ?? '';
    include ('../incl/koneksi.php');
    $query = "select ipserver,nomor,pengenal,header,footer from setup_wablast";
    $result = mysqli_query($db_link,$query);
-   $data = mysqli_fetch_array($result);
+   $data = db_fetch_array($result);
 ?>
         <div class="page-content-wrap form-horizontal">
         <form action="admin/upd_setupwa.php" method="post" name="trans">

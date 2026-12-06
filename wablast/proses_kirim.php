@@ -13,7 +13,7 @@ function kirim_lgsg($nowa,$pesan,$pilgam){
     //$isipesan .= $rows['header']."\n\r\n\r".$pesan."\n\r\n\r".$rows['footer'];
     include ('../incl/koneksi.php');
     $resuzt = mysqli_query($db_link,"select ipserver,header,footer from setup_wablast");
-    $dato = mysqli_fetch_array($resuzt);
+    $dato = db_fetch_array($resuzt);
     $isipesan = $dato['header']."\n\r".$pesan."\n\r".$dato['footer'];
 
     if ($pilgam != "kosong") {
@@ -38,14 +38,14 @@ function kirim_lgsg($nowa,$pesan,$pilgam){
     ));
 
     $response = curl_exec($curl);
-    $hasil = json_decode($response, true);
-        if ($hasil['status'] == true) {
+    $hasil = json_decode((string) $response, true);
+        if (is_array($hasil) && isset($hasil['status']) && $hasil['status'] == true) {
             //echo $hasil['status'];
         }else{
             //echo $hasil;
         }
-        if (curl_error($ch)) {
-            //echo curl_error($ch);
+        if (curl_error($curl)) {
+            //echo curl_error($curl);
         }
     curl_close($curl);
 }

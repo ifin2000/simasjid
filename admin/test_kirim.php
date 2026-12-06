@@ -1,14 +1,14 @@
 <?php
 // setup wa server
-$kode=$_GET['kode'];
+$kode= $_GET['kode'] ?? '';
 include ('../incl/koneksi.php');
 $query = "select ipserver,nomor,pengenal,header,footer from setup_wablast";
 $result = mysqli_query($db_link,$query);
-$rows = mysqli_fetch_array($result);
+$rows = db_fetch_array($result);
 // variable post
-$no_pen = $_POST['penerima'];
-$pesan = $_POST['pesan'];
-$pilgam = $_POST['pilgam'];
+$no_pen = $_POST['penerima'] ?? '';
+$pesan = $_POST['pesan'] ?? '';
+$pilgam = $_POST['pilgam'] ?? '';
 //$pesan = preg_replace("\n\r", "<ENTER>", $pesan);
 //$pesan = preg_replace("/&/i", " dan ", $pesan);
 
@@ -20,12 +20,13 @@ if (substr($no_pen, 0, 2) == "62") {
 } else {
     echo "Invalid mobile number format";
 }
+$isipesan = '';
 $isipesan .= $rows['header']."\n\r\n\r".$pesan."\n\r\n\r".$rows['footer'];
 
 if ($pilgam != "kosong") {
     $pilgam2 = str_replace(' ', '_', $pilgam);
     $filename = "img_pesan/" . $pilgam2;
-    $data = array('message' => $isipesan, 'number' => $no_pen, 'file_dikirim'=> new CURLFILE($filename));
+    $data = array('message' => $isipesan, 'number' => $no_pen, 'file_dikirim'=> new CURLFile($filename));
 } else {
     $data = array('message' => $isipesan, 'number' => $no_pen);
 }
@@ -47,14 +48,14 @@ curl_setopt_array($curl, array(
 
 $response = curl_exec($curl);
 //echo $response;
-$hasil = json_decode($response, true);
-    if ($hasil['status'] == true) {
+$hasil = json_decode((string) $response, true);
+    if (is_array($hasil) && isset($hasil['status']) && $hasil['status'] == true) {
         echo $hasil['status'];
     }else{
-        echo $hasil;
+        echo $response;
     }
-    if (curl_error($ch)) {
-        echo curl_error($ch);
+    if (curl_error($curl)) {
+        echo curl_error($curl);
     }
 curl_close($curl);
 ?>

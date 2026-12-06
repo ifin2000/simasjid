@@ -1,9 +1,9 @@
 <?php
    include ('../incl/koneksi.php');
    $result1 = mysqli_query($db_link,"select kode from organisasi");
-   $data1 = mysqli_fetch_array($result1);
+   $data1 = db_fetch_array($result1);
    $result2 = mysqli_query($db_link,"select header,footer from format_surat");
-   $data2 = mysqli_fetch_array($result2);
+   $data2 = db_fetch_array($result2);
 ?>
     <div class="page-content-wrap form-horizontal">
         <div class="panel panel-info">
@@ -123,7 +123,7 @@
                             include ('../incl/koneksi.php');
                             $query = "select id,nama,jenis,pembuat from template_surat";
                             $result = mysqli_query($db_link,$query);
-                            while($data = mysqli_fetch_array($result)){
+                            while($data = db_fetch_array($result)){
                         ?>
                             <tr class='info'>
 		                    	<td><?php echo $data['nama']; ?></td>

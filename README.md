@@ -2,10 +2,24 @@
 aplikasi webbased utk pengelolaan masjid / yayasan  
 
 **SPESIFIKASI MINIMAL :**
-- PHP 7.2
+- PHP 8.4 (sudah diuji pada PHP 8.4.27) — juga masih kompatibel dengan PHP 7.2 s/d 8.3
 - MySQL / PostgreSQL / MariaDB
-- Apache 2.0
+- Apache 2.0 (atau Nginx + PHP-FPM)
 - NodeJS v.14 (khusus WA Blast)
+
+**CATATAN KOMPATIBILITAS PHP 8.4 :**
+- Ekstensi PHP yang WAJIB aktif : `mysqli`, `curl`, `mbstring`, `dom`, `openssl`, `zip` (dan `gd` bila perlu olah gambar).
+  Contoh aktifkan mysqli di php.ini : `extension=mysqli` (Windows: `extension=php_mysqli.dll`).
+- `incl/koneksi.php` menyetel `mysqli_report(MYSQLI_REPORT_OFF)` agar `mysqli_query()` tetap
+  mengembalikan `false` saat gagal (bukan melempar exception seperti default PHP 8.1+),
+  sehingga alur `if ($query) { ... } else { ... }` pada kode lama tetap berjalan.
+- `incl/koneksi.php` menyediakan helper `db_fetch_array()` / `db_fetch_assoc()` / `db_fetch_row()` /
+  `db_num_rows()` (pengganti aman `mysqli_fetch_*`) serta `inp_get()` / `inp_post()`.
+- Library PDF (dompdf) sudah di-upgrade ke **dompdf 3.1.6** (PHP 8.4 ready, tanpa deprecation warning).
+  Bila perlu install ulang : masuk ke folder `incl/dompdf` lalu jalankan `composer install`.
+  Vendor tidak menyertakan file font/cache tambahan, jadi pastikan folder `incl/dompdf/vendor` ikut ter-upload.
+- Folder `files/` (bukti transaksi), `dokumen/`, `admin/img_pesan/`, `incl/assets/images/**` harus
+  writable oleh user web-server (chmod 775/777) agar upload & pembuatan PDF berjalan.
 
 **FITUR-FITUR :**
 1. Data Nama, Alamat, No.Rekening Masjid/Yayasan

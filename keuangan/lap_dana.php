@@ -31,7 +31,7 @@
                          <select name="jnsmsk" class="form-control select">
                             <option value="semua">Semua Pemasukan</option>
                             <?php 
-                            while($pickasr = mysqli_fetch_array($intr)){ 
+                            while($pickasr = db_fetch_array($intr)){ 
                                 echo "<option value='".$pickasr['nama']."'>".$pickasr['nama']."</option>";
                             } 
                             ?>
@@ -58,7 +58,7 @@
                          <select name="jnsklr" class="form-control select">
                             <option value="semua">Semua Pengeluaran</option>
                             <?php 
-                            while($pickasr = mysqli_fetch_array($intr)){ 
+                            while($pickasr = db_fetch_array($intr)){ 
                                 echo "<option value='".$pickasr['nama']."'>".$pickasr['nama']."</option>";
                             } 
                             ?>

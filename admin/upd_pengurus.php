@@ -2,14 +2,14 @@
 //ini_set('display_errors', 1);
 //ini_set('display_startup_errors', 1);
 //error_reporting(E_ALL);
-$kode = $_POST['kode'];
-$nama = $_POST['nama'];
-$alamat = $_POST['alamat'];
-$telp = $_POST['telp'];
-$jabatan = $_POST['jabatan'];
-$ketjabatan = $_POST['ketjabatan'];
-$periode = $_POST['periode'];
-$aktif = $_POST['aktif'];
+$kode = $_POST['kode'] ?? '';
+$nama = $_POST['nama'] ?? '';
+$alamat = $_POST['alamat'] ?? '';
+$telp = $_POST['telp'] ?? '';
+$jabatan = $_POST['jabatan'] ?? '';
+$ketjabatan = $_POST['ketjabatan'] ?? '';
+$periode = $_POST['periode'] ?? '';
+$aktif = $_POST['aktif'] ?? '';
 $kojab = kojab($jabatan);
 if (($nama=='') OR ($jabatan=='')){ 
     ("Location: ../dashboard.php?pages=datapengurus&hasil=pesangagal2");
@@ -44,5 +44,6 @@ function kojab($kode){
     } elseif (($kode=='Ketua Bidang 5')){
         $kojab = 'KET5';
     }
+    return $kojab;
 }
 ?> 

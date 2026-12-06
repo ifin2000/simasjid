@@ -3,10 +3,10 @@ $error       = false;
 $ds          = DIRECTORY_SEPARATOR; 
 $storeFolder = 'uploads';
  
-if (!empty($_FILES) && $_FILES['file']['tmp_name']) {    
+if (!empty($_FILES) && ($_FILES['file']['tmp_name'] ?? '')) {    
     
-    $tempFile = $_FILES['file']['tmp_name'];
-    $fileName = time().'_'.$_FILES['file']['name'];
+    $tempFile = ($_FILES['file']['tmp_name'] ?? '');
+    $fileName = time().'_'.($_FILES['file']['name'] ?? '');
     
     // check image type
     $allowedTypes = array(IMAGETYPE_JPEG);// list of allowed image types
